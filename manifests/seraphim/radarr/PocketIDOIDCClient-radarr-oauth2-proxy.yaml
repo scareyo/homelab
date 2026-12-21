@@ -8,11 +8,11 @@ spec:
     - name: radarr-user
   callbackUrls:
     - https://radarr.vegapunk.cloud/oauth2/callback
-  description: Monitor movies
   launchUrl: https://radarr.vegapunk.cloud
   logo:
     nameOverride: radarr
   name: Radarr
+  notes: Monitor movies
   secret:
     keys:
       clientID: OAUTH2_PROXY_CLIENT_ID

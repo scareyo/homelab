@@ -144,7 +144,7 @@
         spec = {
           name = "Garage"; 
           logo.nameOverride = "garage";
-          description = "Object storage";
+          notes = "Object storage";
           launchUrl = "https://garage.vegapunk.cloud";
           callbackUrls = [ "https://garage.vegapunk.cloud/auth/oidc/callback" ];
         };

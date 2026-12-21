@@ -122,7 +122,7 @@ in {
       resources.pocketIDOIDCClients.immich = {
         spec = {
           name = "Immich";
-          description = "Photo and video management";
+          notes = "Photo and video management";
           launchUrl = "https://photos.vegapunk.cloud";
           callbackUrls = [
             "app.immich:///oauth-callback"

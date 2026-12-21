@@ -160,7 +160,7 @@ in {
         pocketIDOIDCClients."${name}-oauth2-proxy" = lib.mkIf enabled {
           spec = {
             name = config.auth.name;
-            description = config.auth.description;
+            notes = config.auth.description;
             launchUrl = "https://${hostname}";
             callbackUrls = [ "https://${hostname}/oauth2/callback" ];
             allowedUserGroups = [ { name = "${name}-user"; } ];

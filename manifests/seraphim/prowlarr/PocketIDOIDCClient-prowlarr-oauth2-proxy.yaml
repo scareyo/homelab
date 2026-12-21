@@ -8,11 +8,11 @@ spec:
     - name: prowlarr-user
   callbackUrls:
     - https://prowlarr.vegapunk.cloud/oauth2/callback
-  description: Indexer manager
   launchUrl: https://prowlarr.vegapunk.cloud
   logo:
     nameOverride: prowlarr
   name: Prowlarr
+  notes: Indexer manager
   secret:
     keys:
       clientID: OAUTH2_PROXY_CLIENT_ID

@@ -8,11 +8,11 @@ spec:
     - name: sonarr-user
   callbackUrls:
     - https://sonarr.vegapunk.cloud/oauth2/callback
-  description: Monitor TV shows
   launchUrl: https://sonarr.vegapunk.cloud
   logo:
     nameOverride: sonarr
   name: Sonarr
+  notes: Monitor TV shows
   secret:
     keys:
       clientID: OAUTH2_PROXY_CLIENT_ID

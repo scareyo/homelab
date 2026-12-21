@@ -5,9 +5,9 @@ metadata:
     app.kubernetes.io/instance: pocket-id-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: pocket-id-operator
-    app.kubernetes.io/version: v0.16.3
+    app.kubernetes.io/version: v1.2.0
     control-plane: controller-manager
-    helm.sh/chart: pocket-id-operator-0.16.3
+    helm.sh/chart: pocket-id-operator-1.2.0
   name: pocket-id-operator
   namespace: pocket-id
 spec:
@@ -21,8 +21,12 @@ spec:
       annotations:
         kubectl.kubernetes.io/default-container: operator
       labels:
+        app.kubernetes.io/instance: pocket-id-operator
+        app.kubernetes.io/managed-by: Helm
         app.kubernetes.io/name: pocket-id-operator
+        app.kubernetes.io/version: v1.2.0
         control-plane: controller-manager
+        helm.sh/chart: pocket-id-operator-1.2.0
     spec:
       affinity:
         nodeAffinity:
@@ -53,24 +57,29 @@ spec:
               value: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/{{name}}.webp
             - name: DEFAULT_DARK_LOGO_URL
               value: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/{{name}}-light.webp
-          image: ghcr.io/aclerici38/pocket-id-operator:v0.16.3@sha256:06f99af4fdbdb689227c86db25f6befd8fb116b2fb5791b4d43de14715a391de
+            - name: RESYNC_INTERVAL
+              value: 10m
+          image: ghcr.io/aclerici38/pocket-id-operator:v1.2.0@sha256:6cab901f266bfe08de36e6df565bb23331015af5c9346b62992b3c8844918f74
           imagePullPolicy: IfNotPresent
           livenessProbe:
             httpGet:
               path: /healthz
-              port: 8081
+              port: health
             initialDelaySeconds: 15
             periodSeconds: 20
           name: operator
+          ports:
+            - containerPort: 8081
+              name: health
+              protocol: TCP
           readinessProbe:
             httpGet:
               path: /readyz
-              port: 8081
-            initialDelaySeconds: 5
-            periodSeconds: 10
+              port: health
+            initialDelaySeconds: 0
+            periodSeconds: 5
           resources:
             limits:
-              cpu: 500m
               memory: 128Mi
             requests:
               cpu: 10m
@@ -81,6 +90,7 @@ spec:
               drop:
                 - ALL
             readOnlyRootFilesystem: true
+      enableServiceLinks: false
       securityContext:
         runAsNonRoot: true
         seccompProfile:
