@@ -6,8 +6,8 @@ metadata:
     app.kubernetes.io/instance: immich
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: server
-    app.kubernetes.io/version: v3.2.0
-    helm.sh/chart: immich-0.13.4
+    app.kubernetes.io/version: v4.0.0
+    helm.sh/chart: immich-0.14.0
   name: immich-server
   namespace: immich
 spec:
@@ -54,7 +54,7 @@ spec:
               value: "false"
             - name: IMMICH_CONFIG_FILE
               value: /config/immich-config.yaml
-            - name: IMMICH_MACHINE_LEARNING_URL
+            - name: IMMICH_CONFIG_MACHINE_LEARNING_URLS
               value: http://immich-machine-learning:3003
             - name: REDIS_HOSTNAME
               value: immich-cache
@@ -90,6 +90,8 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 1
           volumeMounts:
+            - mountPath: /cache
+              name: cache
             - mountPath: /config
               name: config
             - mountPath: /data
@@ -101,6 +103,8 @@ spec:
       hostPID: false
       serviceAccountName: immich-server
       volumes:
+        - emptyDir: {}
+          name: cache
         - name: config
           secret:
             secretName: immich
