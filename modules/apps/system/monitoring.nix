@@ -11,7 +11,7 @@
     charts.prometheus-operator-crds = {
       repo = "oci://ghcr.io/prometheus-community/charts";
       chart = "prometheus-operator-crds";
-      version = "33.0.2";
+      version = "34.0.0";
       chartHash = "sha256-bQpYEZXSzbdqfdhY7cxdOFDfppU8TFSI4nbt9GS+3pE=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
