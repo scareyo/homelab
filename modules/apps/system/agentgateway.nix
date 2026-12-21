@@ -11,8 +11,8 @@
     charts.agentgateway-crds = {
       repo = "oci://cr.agentgateway.dev/charts";
       chart = "agentgateway-crds";
-      version = "v1.7.0";
-      chartHash = "sha256-rZVbGW4lKlXXnhJn8aejYSQTLMftQQKAMo8yJZLWPQ0=";
+      version = "v1.8.1";
+      chartHash = "sha256-ByfX1oNNsI+hIyiDKTsKH4050YtMcw5zWq92CJOa0kw=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
   in {
