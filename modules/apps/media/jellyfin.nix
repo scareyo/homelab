@@ -56,7 +56,7 @@ in {
       resources.pocketIDOIDCClients.jellyfin = {
         spec = {
           name = "Jellyfin";
-          description = "The free software media system";
+          notes = "The free software media system";
           launchUrl = "https://jellyfin.vegapunk.cloud";
           callbackUrls = [ "https://jellyfin.vegapunk.cloud/sso/OID/redirect/pocket-id" ];
           allowedUserGroups = [ { name = "jellyfin-user"; } { name = "jellyfin-admin"; } ];

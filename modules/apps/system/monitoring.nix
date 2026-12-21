@@ -89,7 +89,7 @@
       resources.pocketIDOIDCClients.grafana = {
         spec = {
           name = "Grafana"; 
-          description = "Observability and data visualization";
+          notes = "Observability and data visualization";
           launchUrl = "https://grafana.vegapunk.cloud";
           callbackUrls = [ "https://grafana.vegapunk.cloud/login/generic_oauth" ];
         };
