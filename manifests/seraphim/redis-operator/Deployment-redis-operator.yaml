@@ -7,8 +7,8 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: redis-operator
     app.kubernetes.io/part-of: redis-operator
-    app.kubernetes.io/version: 0.27.0
-    helm.sh/chart: redis-operator-0.27.0
+    app.kubernetes.io/version: 0.28.1
+    helm.sh/chart: redis-operator-0.28.1
   name: redis-operator
   namespace: redis-operator
 spec:
@@ -34,12 +34,12 @@ spec:
             - manager
           env:
             - name: INIT_CONTAINER_IMAGE
-              value: quay.io/opstree/redis-operator:v0.27.0
+              value: quay.io/opstree/redis-operator:v0.28.1
             - name: ENABLE_WEBHOOKS
               value: "false"
             - name: SERVICE_DNS_DOMAIN
               value: cluster.local
-          image: quay.io/opstree/redis-operator:v0.27.0
+          image: quay.io/opstree/redis-operator:v0.28.1
           imagePullPolicy: Always
           livenessProbe:
             httpGet:
