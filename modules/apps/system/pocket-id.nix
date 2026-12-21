@@ -5,7 +5,7 @@
     charts.pocket-id-operator = {
       repo = "oci://ghcr.io/aclerici38/charts";
       chart = "pocket-id-operator";
-      version = "0.16.3";
+      version = "1.2.0";
       chartHash = "sha256-q010D1WRW+Ulr96h088BqGlK6hg6/VG+czplTsPh0NY=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
