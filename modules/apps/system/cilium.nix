@@ -5,7 +5,7 @@
     charts.cilium = {
       repo = "oci://quay.io/cilium/charts";
       chart = "cilium";
-      version = "1.20.4";
+      version = "1.20.6";
       chartHash = "sha256-KYp707isjg+hw4j3Kx+2Oked6D8zwQMG6PDZmRX1FsI=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
