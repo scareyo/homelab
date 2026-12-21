@@ -6,7 +6,7 @@
       repo = "oci://ghcr.io/cloudnative-pg/charts";
       chart = "cloudnative-pg";
       version = "0.30.0";
-      chartHash = "sha256-VWDikb5gw9s35yZYk3BqcojQtEE/b3gdDN6TCcJXzZ4=";
+      chartHash = "sha256-D9yTQtX2760EGI2pER91AaVtvy6GyUL1O1tF0fjoVsA=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
   in {
