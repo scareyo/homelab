@@ -5,8 +5,8 @@
     charts.argocd = {
       repo = "oci://ghcr.io/argoproj/argo-helm";
       chart = "argo-cd";
-      version = "10.18.0";
-      chartHash = "sha256-EATFNijP8ls/KOexP6AFxcpya5JPP9sjF8rjMed2fBQ=";
+      version = "10.20.12";
+      chartHash = "sha256-zVZ6VwzYL0F6nWUGmqze7WGx2xIfggcQky6OJVsZH6c=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
   in {
