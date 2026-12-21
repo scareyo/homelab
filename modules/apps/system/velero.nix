@@ -2,7 +2,7 @@ let
   images = {
     velero-plugin-for-aws = {
       image = "velero/velero-plugin-for-aws";
-      version = "v1.14.4";
+      version = "v1.15.0";
     };
   };
 in {
