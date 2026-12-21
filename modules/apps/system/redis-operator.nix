@@ -5,7 +5,7 @@
     charts.redis-operator = {
       repo = "oci://ghcr.io/ot-container-kit/charts";
       chart = "redis-operator";
-      version = "0.27.0";
+      version = "0.28.1";
       chartHash = "sha256-ngNmB9+jZ/ABlgbMRA7P5EU/sw+fA1gbLFgXQZSZLb0=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
