@@ -18,8 +18,8 @@ in {
     charts.rook-ceph-cluster = {
       repo = "oci://ghcr.io/rook";
       chart = "rook-ceph-cluster";
-      version = "1.21.2";
-      chartHash = "sha256-8QDPjVtGrjtsUdWd1g/rPdiLpl4YGxUSIhVZVtaJcNI=";
+      version = "1.21.5";
+      chartHash = "sha256-STyWs3mVGN6NyKVaHfr4zIAE8nIol1zYqokRtsejE7I=";
     };
     charts.ceph-csi-drivers = {
       repo = "https://ceph.github.io/ceph-csi-operator";
