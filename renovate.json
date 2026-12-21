@@ -1,0 +1,52 @@
+{
+  "customManagers": [
+    {
+      "customType": "regex",
+      "datasourceTemplate": "helm",
+      "depTypeTemplate": "chart",
+      "managerFilePatterns": ["**/modules/apps/**/*.nix"],
+      "matchStrings": [
+        "charts\\.[\\w-]+\\s*=\\s*\\{\\s*repo\\s*=\\s*\"(?<registryUrl>https://[^\"]+)\";\\s*chart\\s*=\\s*\"(?<depName>[^\"]+)\";\\s*version\\s*=\\s*\"(?<currentValue>[^\"]+)\";"
+      ]
+    },
+    {
+      "customType": "regex",
+      "datasourceTemplate": "docker",
+      "depTypeTemplate": "chart",
+      "managerFilePatterns": ["**/modules/apps/**/*.nix"],
+      "matchStrings": [
+        "charts\\.[\\w-]+\\s*=\\s*\\{\\s*repo\\s*=\\s*\"oci://(?<registry>[^\"]+)\";\\s*chart\\s*=\\s*\"(?<depName>[^\"]+)\";\\s*version\\s*=\\s*\"(?<currentValue>[^\"]+)\";"
+      ],
+      "packageNameTemplate": "{{registry}}/{{depName}}"
+    },
+    {
+      "customType": "regex",
+      "datasourceTemplate": "docker",
+      "depTypeTemplate": "image",
+      "managerFilePatterns": ["**/modules/apps/**/*.nix", "**/modules/templates/**/*.nix"],
+      "matchStrings": [
+        "[\\w-]+\\s*=\\s*\\{\\s*image\\s*=\\s*\"(?<depName>[^\"]+)\";\\s*version\\s*=\\s*\"(?<currentValue>[^\"]+)\";"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "matchManagers": ["custom.regex"],
+      "matchDepTypes": ["chart"],
+      "commitMessageTopic": "chart {{depName}}"
+    },
+    {
+      "matchManagers": ["custom.regex"],
+      "matchDepTypes": ["image"],
+      "commitMessageTopic": "image {{depName}}"
+    },
+    {
+      "description": "v2.2.x predates the v1.0.0 version reset",
+      "matchDepNames": ["agentgateway", "agentgateway-crds"],
+      "allowedVersions": "<2"
+    }
+  ],
+  "prHourlyLimit": 16,
+  "dependencyDashboard": true,
+  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"]
+}

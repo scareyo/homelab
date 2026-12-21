@@ -1,0 +1,48 @@
+name: Renovate
+
+# The Renovate GitHub App cannot run postUpgradeTasks, so refresh chart hashes
+# and regenerate manifests on its branches here instead
+
+on:
+  push:
+    branches:
+      - renovate/**
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: cachix/install-nix-action@v31
+
+      - name: Update hashes
+        env:
+          BASE: origin/${{ github.event.repository.default_branch }}
+        run: |
+          git diff --name-only "$BASE"...HEAD -- 'modules/**/*.nix' | while read -r file; do
+            if grep -qE 'chartHash[[:space:]]*=|fetchFromGitHub[[:space:]]*\{' "$file"; then
+              nix run .#update-hash "$file"
+            fi
+          done
+
+      - name: Generate manifests
+        run: nix run .#generate-manifests
+
+      - name: Commit
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update hashes and manifests"
+          git push

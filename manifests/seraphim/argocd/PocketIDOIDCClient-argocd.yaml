@@ -1,0 +1,16 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  callbackUrls:
+    - https://argocd.vegapunk.cloud/auth/callback
+  description: Declarative GitOps continuous deployment
+  launchUrl: https://argocd.vegapunk.cloud
+  logo:
+    nameOverride: argo-cd
+  name: Argo CD
+  secret:
+    additionalLabels:
+      app.kubernetes.io/part-of: argocd
