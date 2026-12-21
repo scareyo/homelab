@@ -16,8 +16,8 @@ in {
     charts.immich = {
       repo = "oci://ghcr.io/immich-app/immich-charts";
       chart = "immich";
-      version = "0.13.4";
-      chartHash = "sha256-Nj9kifEjGhulJ2+9ktv58wAFYiCLuxH9Q04TOyKC4x8=";
+      version = "0.14.0";
+      chartHash = "sha256-+3CgspyHhIQqZsoSpYGa4M0M5psZWqTcXN1M7vzn6DU=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
   in {
