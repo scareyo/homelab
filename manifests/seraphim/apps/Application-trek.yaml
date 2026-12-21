@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: trek
+  namespace: argocd
+spec:
+  destination:
+    namespace: trek
+    server: https://kubernetes.default.svc
+  project: general
+  source:
+    path: ./manifests/seraphim/trek
+    repoURL: https://github.com/scareyo/homelab
+    targetRevision: main
+  syncPolicy: {}

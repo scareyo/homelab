@@ -1,0 +1,20 @@
+apiVersion: v1
+data:
+  ALLOWED_ORIGINS: https://trek.vegapunk.cloud
+  APP_URL: https://trek.vegapunk.cloud
+  FORCE_HTTPS: "true"
+  NODE_ENV: production
+  OIDC_ADMIN_CLAIM: groups
+  OIDC_ADMIN_VALUE: trek-admin
+  OIDC_DISPLAY_NAME: Pocket ID
+  OIDC_ONLY: "true"
+  OIDC_SCOPE: openid email profile groups
+  OIDC_USERNAME_CLAIM: preferred_username
+  PORT: "3000"
+  TRUST_PROXY: "1"
+kind: ConfigMap
+metadata:
+  labels:
+    app: trek
+  name: trek-config
+  namespace: trek

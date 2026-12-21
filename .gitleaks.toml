@@ -1,2 +1,7 @@
 [extend]
 useDefault = true
+
+[[allowlists]]
+description = "Helm checksum annotations"
+regexTarget = "line"
+regexes = ['''checksum/[\w-]+: [0-9a-f]{64}''']

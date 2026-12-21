@@ -1,0 +1,162 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: trek
+  name: trek
+  namespace: trek
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trek
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        checksum/config: 241e0d9aa9ef1385eaeadcc7398f85e8e86bb59eb3662eaf13c2f02a31cf8a44
+        checksum/secret: 91ebcd7c63e01a067d30778704921d2184d5ff83adeb8cb13f46e19854379679
+      labels:
+        app: trek
+    spec:
+      containers:
+        - env:
+            - name: ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: ENCRYPTION_KEY
+                  name: trek-secret
+                  optional: true
+            - name: TREK_DB_URL
+              valueFrom:
+                secretKeyRef:
+                  key: uri
+                  name: trek-db-app
+            - name: ADMIN_EMAIL
+              valueFrom:
+                secretKeyRef:
+                  key: ADMIN_EMAIL
+                  name: trek-secret
+                  optional: true
+            - name: ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: ADMIN_PASSWORD
+                  name: trek-secret
+                  optional: true
+            - name: OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  key: OIDC_CLIENT_SECRET
+                  name: trek-secret
+                  optional: true
+            - name: UNSPLASH_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: UNSPLASH_ACCESS_KEY
+                  name: trek-secret
+                  optional: true
+            - name: PLACES_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: PLACES_API_KEY
+                  name: trek-secret
+                  optional: true
+            - name: TREK_SERVICES_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: TREK_SERVICES_KEY
+                  name: trek-secret
+                  optional: true
+            - name: AMAP_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: AMAP_API_KEY
+                  name: trek-secret
+                  optional: true
+            - name: AMAP_API_SECRET
+              valueFrom:
+                secretKeyRef:
+                  key: AMAP_API_SECRET
+                  name: trek-secret
+                  optional: true
+            - name: VAPID_PRIVATE_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: VAPID_PRIVATE_KEY
+                  name: trek-secret
+                  optional: true
+            - name: SMTP_PASS
+              valueFrom:
+                secretKeyRef:
+                  key: SMTP_PASS
+                  name: trek-secret
+                  optional: true
+            - name: MAPBOX_ACCESS_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  key: MAPBOX_ACCESS_TOKEN
+                  name: trek-secret
+                  optional: true
+            - name: CARTO_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: CARTO_API_KEY
+                  name: trek-secret
+                  optional: true
+            - name: DEMO_ADMIN_PASS
+              valueFrom:
+                secretKeyRef:
+                  key: DEMO_ADMIN_PASS
+                  name: trek-secret
+                  optional: true
+          envFrom:
+            - configMapRef:
+                name: trek-config
+            - secretRef:
+                name: trek-oidc-credentials
+          image: mauriceboe/trek:5.3.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 30
+          name: trek
+          ports:
+            - containerPort: 3000
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /api/health/ready
+              port: http
+            periodSeconds: 10
+          resources:
+            limits:
+              cpu: 500m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          startupProbe:
+            failureThreshold: 60
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 10
+          volumeMounts:
+            - mountPath: /app/data
+              name: data
+            - mountPath: /app/uploads
+              name: uploads
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: trek-data
+        - name: uploads
+          persistentVolumeClaim:
+            claimName: trek-uploads
