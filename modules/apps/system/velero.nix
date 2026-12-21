@@ -13,7 +13,7 @@ in {
       repo = "https://vmware-tanzu.github.io/helm-charts";
       chart = "velero";
       version = "12.2.6";
-      chartHash = "sha256-7j5a+3CC3BTgkvbXezHw1MUMq+xij9ZwhUTZ897E66o=";
+      chartHash = "sha256-ic9z07M6oftaHV8QRJS5WHb6TfZaAni0UGN2Uh+Q7H0=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
   in {
