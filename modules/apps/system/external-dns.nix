@@ -13,7 +13,7 @@ in {
       repo = "https://kubernetes-sigs.github.io/external-dns";
       chart = "external-dns";
       version = "1.24.0";
-      chartHash = "sha256-y7TE41d3QkpRYrRBWXyfr3oP4JfSAxB5rMoAwuu6Z2k=";
+      chartHash = "sha256-n5dRLAhF46ZpLvmolKA6lpf2mThANdF9EDbQGVBBnPM=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
   in {
