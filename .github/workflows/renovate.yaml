@@ -46,3 +46,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: update hashes and manifests"
           git push
+
+  review:
+    needs: update
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write
+    uses: ./.github/workflows/claude-code-review.yaml
+    secrets: inherit
