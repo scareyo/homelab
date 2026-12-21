@@ -93,6 +93,6 @@ metadata:
     app.kubernetes.io/instance: recyclarr
     app.kubernetes.io/name: recyclarr
     app.kubernetes.io/part-of: media
-    app.kubernetes.io/version: 8.8.1
+    app.kubernetes.io/version: 9.2.0
   name: recyclarr-config
   namespace: media
