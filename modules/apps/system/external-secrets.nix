@@ -6,7 +6,7 @@
       repo = "oci://ghcr.io/external-secrets/charts";
       chart = "external-secrets";
       version = "3.0.0";
-      chartHash = "sha256-tno2Wui3wsZSY/edmP+OttKIb/V1dueB5GTIwVaicu0=";
+      chartHash = "sha256-lFDwcn+WQ98htvRyiv8y42hzBwyYSFEjfA+kG91s41Q=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
   in {
