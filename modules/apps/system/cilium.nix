@@ -6,7 +6,7 @@
       repo = "oci://quay.io/cilium/charts";
       chart = "cilium";
       version = "1.20.6";
-      chartHash = "sha256-KYp707isjg+hw4j3Kx+2Oked6D8zwQMG6PDZmRX1FsI=";
+      chartHash = "sha256-ZWLY1U7HEFKuehY6Gv8pfehaN0ZPhBX8Rqe+kCwfxKo=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
   in {
@@ -18,7 +18,7 @@
           owner = "cilium";
           repo = "cilium";
           rev = "v${charts.cilium.version}";
-          hash = "sha256-VA9b7KuLlyVsI1gON6oXm0s/JTKED9wHGGJ1cMeOVJI=";
+          hash = "sha256-ogRgiGKREDe60dByngYDMPkY9WnR8qcG2+UiH0m3SvM=";
         };
         crdFiles = [
           "pkg/k8s/apis/cilium.io/client/crds/v2/ciliumbgpadvertisements.yaml"
