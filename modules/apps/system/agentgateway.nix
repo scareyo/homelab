@@ -6,7 +6,7 @@
       repo = "oci://cr.agentgateway.dev/charts";
       chart = "agentgateway";
       version = "v1.8.1";
-      chartHash = "sha256-gM40E41L81kGNx0snz2DYJBoPh2fzMXzzlzHv+2EbfA=";
+      chartHash = "sha256-DZFqikdqvofJwW2JPJ8k6g3pg6isjjHHaj2EOdpopf0=";
     };
     charts.agentgateway-crds = {
       repo = "oci://cr.agentgateway.dev/charts";
