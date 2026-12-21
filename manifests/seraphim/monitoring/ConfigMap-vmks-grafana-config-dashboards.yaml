@@ -19,7 +19,7 @@ metadata:
   labels:
     app.kubernetes.io/instance: vmks
     app.kubernetes.io/name: grafana
-    app.kubernetes.io/version: 13.2.3
-    helm.sh/chart: grafana-13.2.8
+    app.kubernetes.io/version: 13.3.2
+    helm.sh/chart: grafana-14.5.1
   name: vmks-grafana-config-dashboards
   namespace: monitoring
