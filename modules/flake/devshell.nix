@@ -6,6 +6,7 @@
       packages = with pkgs; [
         attic-client
         claude-code
+        github-cli
         gitleaks
         infisical
         just
