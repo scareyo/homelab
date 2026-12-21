@@ -3,13 +3,17 @@ name: Claude Code Review
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
-  # Called by the Renovate workflow once hashes and manifests are updated
-  workflow_call:
+  # Review Renovate PRs once hashes and manifests are updated
+  workflow_run:
+    workflows: [Renovate]
+    types: [completed]
 
 jobs:
   claude-review:
-    # Renovate PRs are reviewed via workflow_call instead
-    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'renovate[bot]'
+    # Renovate PRs are reviewed via workflow_run instead
+    if: |
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login != 'renovate[bot]') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
 
     runs-on: ubuntu-latest
     permissions:
@@ -24,9 +28,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
         run: |
           if [ -z "$PR" ]; then
-            PR=$(gh pr list --repo "${{ github.repository }}" --head "${{ github.ref_name }}" --json number --jq '.[0].number')
+            PR=$(gh pr list --repo "${{ github.repository }}" --head "$BRANCH" --json number --jq '.[0].number')
           fi
           echo "number=$PR" >> "$GITHUB_OUTPUT"
 
@@ -35,7 +40,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: ${{ github.head_ref || github.event.workflow_run.head_branch }}
 
       - name: Run Claude Code Review
         if: steps.pr.outputs.number
