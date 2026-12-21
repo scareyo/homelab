@@ -4,9 +4,9 @@ metadata:
   labels:
     app.kubernetes.io/name: hubble-generate-certs
     app.kubernetes.io/part-of: cilium
-    helm.sh/chart: cilium-1.20.4
+    helm.sh/chart: cilium-1.20.6
     k8s-app: hubble-generate-certs
-  name: hubble-generate-certs-ef4be98870
+  name: hubble-generate-certs-bc4d9417c6
   namespace: kube-system
 spec:
   template:
@@ -50,7 +50,7 @@ spec:
                   - key encipherment
                   - client auth
                   validity: 8760h
-          image: quay.io/cilium/certgen:v0.4.13@sha256:f0c16ea8abe251d448a7fd04bdd93fe0f85fb1c3a456a455e05f7bb107dc2ff1
+          image: quay.io/cilium/certgen:v0.4.15@sha256:2f3b4dc1b2e16e57622a600922bb21d04f17448b68bae494c0c427f6b38fabf4
           imagePullPolicy: IfNotPresent
           name: certgen
           securityContext:
