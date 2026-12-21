@@ -18,7 +18,7 @@ in {
     charts.rook-ceph-cluster = {
       repo = "oci://ghcr.io/rook";
       chart = "rook-ceph-cluster";
-      version = "1.21.2";
+      version = "1.21.5";
       chartHash = "sha256-8QDPjVtGrjtsUdWd1g/rPdiLpl4YGxUSIhVZVtaJcNI=";
     };
     charts.ceph-csi-drivers = {
