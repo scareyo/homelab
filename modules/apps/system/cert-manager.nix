@@ -5,7 +5,7 @@
     charts.cert-manager = {
       repo = "oci://quay.io/jetstack/charts";
       chart = "cert-manager";
-      version = "v1.21.3";
+      version = "v1.22.0";
       chartHash = "sha256-kjGAYWkePhiNrUUdpesTcGa9jlpFk1/gZs8sztLElRw=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
