@@ -6,7 +6,7 @@
       repo = "https://piraeus.io/helm-charts";
       chart = "snapshot-controller";
       version = "5.4.1";
-      chartHash = "sha256-bp7OBFg9TWq3pn1ImNHN0Zwpi6bqjgAdJSUb7nAwSBY=";
+      chartHash = "sha256-kzQzhfZQJB0X1lE+LwLuhrLnidVBSAprWdn8rmenKQM=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
   in {
