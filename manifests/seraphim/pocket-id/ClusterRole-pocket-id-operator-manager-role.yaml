@@ -5,8 +5,8 @@ metadata:
     app.kubernetes.io/instance: pocket-id-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: pocket-id-operator
-    app.kubernetes.io/version: v0.16.3
-    helm.sh/chart: pocket-id-operator-0.16.3
+    app.kubernetes.io/version: v1.2.0
+    helm.sh/chart: pocket-id-operator-1.2.0
   name: pocket-id-operator-manager-role
 rules:
   - apiGroups:
@@ -29,6 +29,12 @@ rules:
       - patch
       - update
       - watch
+  - apiGroups:
+      - ""
+    resources:
+      - pods
+    verbs:
+      - list
   - apiGroups:
       - apps
     resources:
@@ -58,6 +64,8 @@ rules:
       - pocketid.internal
     resources:
       - pocketidapis
+      - pocketidclaimmappingpolicies
+      - pocketidcustomscopes
       - pocketidinstances
       - pocketidoidcclients
       - pocketidusergroups
@@ -74,6 +82,8 @@ rules:
       - pocketid.internal
     resources:
       - pocketidapis/finalizers
+      - pocketidclaimmappingpolicies/finalizers
+      - pocketidcustomscopes/finalizers
       - pocketidinstances/finalizers
       - pocketidoidcclients/finalizers
       - pocketidusergroups/finalizers
@@ -84,6 +94,8 @@ rules:
       - pocketid.internal
     resources:
       - pocketidapis/status
+      - pocketidclaimmappingpolicies/status
+      - pocketidcustomscopes/status
       - pocketidinstances/status
       - pocketidoidcclients/status
       - pocketidusergroups/status
@@ -92,3 +104,15 @@ rules:
       - get
       - patch
       - update
+  - apiGroups:
+      - policy
+    resources:
+      - poddisruptionbudgets
+    verbs:
+      - create
+      - delete
+      - get
+      - list
+      - patch
+      - update
+      - watch

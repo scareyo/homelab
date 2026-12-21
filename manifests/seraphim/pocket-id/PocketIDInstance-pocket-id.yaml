@@ -7,9 +7,10 @@ metadata:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: pocket-id
     app.kubernetes.io/part-of: pocket-id
-    app.kubernetes.io/version: v0.16.3
-    helm.sh/chart: pocket-id-instance-0.16.3
+    app.kubernetes.io/version: v1.2.0
+    helm.sh/chart: pocket-id-instance-1.2.0
     pocketid.internal/instance: pocket-id
+    pocketid.internal/namespace: pocket-id
   name: pocket-id
   namespace: pocket-id
 spec:

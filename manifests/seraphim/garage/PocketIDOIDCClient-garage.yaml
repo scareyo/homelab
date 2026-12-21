@@ -6,8 +6,8 @@ metadata:
 spec:
   callbackUrls:
     - https://garage.vegapunk.cloud/auth/oidc/callback
-  description: Object storage
   launchUrl: https://garage.vegapunk.cloud
   logo:
     nameOverride: garage
   name: Garage
+  notes: Object storage

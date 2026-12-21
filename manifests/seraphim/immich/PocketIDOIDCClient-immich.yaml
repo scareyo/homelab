@@ -8,6 +8,6 @@ spec:
     - app.immich:///oauth-callback
     - https://photos.vegapunk.cloud/auth/login
     - https://photos.vegapunk.cloud/user-settings
-  description: Photo and video management
   launchUrl: https://photos.vegapunk.cloud
   name: Immich
+  notes: Photo and video management

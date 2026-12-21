@@ -5,23 +5,11 @@ metadata:
     app.kubernetes.io/instance: pocket-id-operator
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: pocket-id-operator
-    app.kubernetes.io/version: v0.16.3
-    helm.sh/chart: pocket-id-operator-0.16.3
+    app.kubernetes.io/version: v1.2.0
+    helm.sh/chart: pocket-id-operator-1.2.0
   name: pocket-id-operator-leader-election-role
   namespace: pocket-id
 rules:
-  - apiGroups:
-      - ""
-    resources:
-      - configmaps
-    verbs:
-      - get
-      - list
-      - watch
-      - create
-      - update
-      - patch
-      - delete
   - apiGroups:
       - coordination.k8s.io
     resources:
