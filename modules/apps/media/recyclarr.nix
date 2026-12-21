@@ -2,7 +2,7 @@ let
   images = {
     recyclarr = {
       image = "ghcr.io/recyclarr/recyclarr";
-      version = "8.8.1";
+      version = "9.2.0";
     };
   };
 in {
