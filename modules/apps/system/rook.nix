@@ -24,8 +24,8 @@ in {
     charts.ceph-csi-drivers = {
       repo = "https://ceph.github.io/ceph-csi-operator";
       chart = "ceph-csi-drivers";
-      version = "1.1.0";
-      chartHash = "sha256-7zQzYpHrkj8KJpbkBCo5+bTXYsapt30lrujqfFSve6c=";
+      version = "1.1.2";
+      chartHash = "sha256-QUd+dvbsbNSAVUrnloxhDjC1dYsvMqEvoAecT84ee4A=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
   in {
