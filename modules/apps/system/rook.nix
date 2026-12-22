@@ -2,7 +2,7 @@ let
   images = {
     ceph = {
       image = "quay.io/ceph/ceph";
-      version = "v21.2.1";
+      version = "v21.2.2";
     };
   };
 in {
