@@ -2,7 +2,7 @@ let
   images = {
     prowlarr = {
       image = "ghcr.io/home-operations/prowlarr";
-      version = "3.2.0.5840";
+      version = "3.2.1.5871";
     };
   };
 in {
