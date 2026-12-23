@@ -6,7 +6,7 @@ metadata:
     app.kubernetes.io/instance: prowlarr
     app.kubernetes.io/name: prowlarr
     app.kubernetes.io/part-of: media
-    app.kubernetes.io/version: 3.2.0.5840
+    app.kubernetes.io/version: 3.2.1.5871
   name: prowlarr
   namespace: media
 spec:
@@ -22,13 +22,13 @@ spec:
         app.kubernetes.io/instance: prowlarr
         app.kubernetes.io/name: prowlarr
         app.kubernetes.io/part-of: media
-        app.kubernetes.io/version: 3.2.0.5840
+        app.kubernetes.io/version: 3.2.1.5871
     spec:
       containers:
         - env:
             - name: PROWLARR__AUTH__METHOD
               value: External
-          image: ghcr.io/home-operations/prowlarr:3.2.0.5840
+          image: ghcr.io/home-operations/prowlarr:3.2.1.5871
           name: prowlarr
           ports:
             - containerPort: 9696
