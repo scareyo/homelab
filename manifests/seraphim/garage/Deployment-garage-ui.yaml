@@ -5,8 +5,8 @@ metadata:
     app.kubernetes.io/instance: garage-ui
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: garage-ui
-    app.kubernetes.io/version: v0.15.0
-    helm.sh/chart: garage-ui-0.15.0
+    app.kubernetes.io/version: v0.15.1
+    helm.sh/chart: garage-ui-0.15.1
   name: garage-ui
   namespace: garage
 spec:
@@ -18,7 +18,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: ab01141017939b7b019aea8360ef67caf5b44b42587000dc9db11c42f957d4fc
+        checksum/config: eef2437f5a55d350136d8ae928e890ecba640a9f73311f68a645dd8678be5bba
       labels:
         app.kubernetes.io/instance: garage-ui
         app.kubernetes.io/name: garage-ui
@@ -50,7 +50,7 @@ spec:
                 secretKeyRef:
                   key: client_id
                   name: garage-oidc-credentials
-          image: noooste/garage-ui:v0.15.0
+          image: noooste/garage-ui:v0.15.1
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3

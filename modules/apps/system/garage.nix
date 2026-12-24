@@ -6,7 +6,7 @@
       repo = "oci://ghcr.io/noooste/charts";
       chart = "garage-ui";
       version = "0.15.1";
-      chartHash = "sha256-ce9FX/+Im42wl+tRn8pqap+PUSM1ryyCoHj6XUTX+EI=";
+      chartHash = "sha256-b33a05nGTQf7aH+/2bcjWb6GTYS8UsmZWecS9v2TFqw=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
     src = pkgs.fetchgit {
