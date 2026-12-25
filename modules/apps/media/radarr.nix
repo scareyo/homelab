@@ -2,7 +2,7 @@ let
   images = {
     radarr = {
       image = "ghcr.io/home-operations/radarr";
-      version = "7.1.1.11035";
+      version = "7.1.2.11103";
     };
   };
 in {
