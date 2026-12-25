@@ -2,7 +2,7 @@ let
   images = {
     immich = {
       image = "ghcr.io/immich-app/immich-server";
-      version = "v3.4.3";
+      version = "v4.0.1";
     };
     pgsql = {
       image = "ghcr.io/tensorchord/cloudnative-vectorchord";
