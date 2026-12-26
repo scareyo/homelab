@@ -5,7 +5,7 @@
     charts.vmks = {
       repo = "oci://ghcr.io/victoriametrics/helm-charts";
       chart = "victoria-metrics-k8s-stack";
-      version = "0.100.2";
+      version = "0.102.0";
       chartHash = "sha256-Fc9G8Iv5S7XMVLEmnmc84QbIQXUw+n+ZGlhIf+0dvPs=";
     };
     charts.prometheus-operator-crds = {
