@@ -5,7 +5,7 @@
     charts.trek = {
       repo = "https://chart.liketrek.com";
       chart = "trek";
-      version = "5.3.0";
+      version = "5.3.1";
       chartHash = "sha256-hDg3NowORrXiLHQ+EXRKOAgzvq+aeBXPX5KRKRQ9Uzo=";
     };
     chart = lib.mapAttrs (_: lib.helm.downloadHelmChart) charts;
